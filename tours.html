@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الباقات - سفاري</title>
+    <link rel="stylesheet" href="stylee.css">
+    <style>
+        .tours-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 80px 0;
+        }
+        
+        .tour-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tour-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tour-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .tour-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .tour-content {
+            padding: 1.5rem;
+        }
+        
+        .tour-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5530;
+            margin: 1rem 0;ز
+        }
+        
+        .tour-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .tour-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tour-features li:before {
+            content: "✓ ";
+            color: #2c5530;
+            font-weight: bold;
+        }
+        
+        .btn-tour {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #2c5530;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        
+        .btn-tour:hover {
+            background: #4a7c59;
+        }
+        
+        .comparison-table {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        
+        .comparison-table th {
+            background: #2c5530;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌴 سفاري</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="destinations.html" class="nav-link">الوجهات</a></li>
+                <li><a href="tours.html" class="nav-link">الباقات</a></li>
+                <li><a href="gallery.html" class="nav-link">المعرض</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="tours-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">باقاتنا السياحية</h1>
+            <p class="hero-description">اختر الباقة التي تناسبك واستمتع برحلة لا تنسى</p>
+        </div>
+    </section>
+
+    <!-- قسم الباقات -->
+    <section class="popular-destinations">
+        <div class="container">
+            <div class="tours-grid">
+                <!-- الباقة الأساسية -->
+                <div class="tour-card">
+                    <div class="tour-badge">الأكثر طلباً</div>
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="باقة دبي">
+                    <div class="tour-content">
+                        <h3>باقة دبي الأساسية</h3>
+                        <p>رحلة 5 أيام إلى مدينة الأضواء</p>
+                        <div class="tour-price">$899 / للشخص</div>
+                        <ul class="tour-features">
+                            <li>تذاكر طيران ذهاب وعودة</li>
+                            <li>فندق 4 نجوم 4 ليالي</li>
+                            <li>جولة city tour</li>
+                            <li>الإفطار مشمول</li>
+                            <li>نقل من وإلى المطار</li>
+                        </ul>
+                        <a href="contact.html" class="btn-tour">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الباقة المميزة -->
+                <div class="tour-card">
+                    <div class="tour-badge" style="background: #ffa726;">مميز</div>
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8" alt="باقة المالديف">
+                    <div class="tour-content">
+                        <h3>باقة المالديف الفاخرة</h3>
+                        <p>7 أيام في الجنة الاستوائية</p>
+                        <div class="tour-price">$1,200 / للشخص</div>
+                        <ul class="tour-features">
+                            <li>تذاكر طيران درجة رجال الأعمال</li>
+                            <li>منتجع 5 نجوم 6 ليالي</li>
+                            <li>جميع الوجبات مشمولة</li>
+                            <li>جولات بحرية وأنشطة مائية</li>
+                            <li>سبا ومساج مجاني</li>
+                            <li>ترانسفير بالطائرة المائية</li>
+                        </ul>
+                        <a href="contact.html" class="btn-tour">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الباقة الاقتصادية -->
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3" alt="باقة تركيا">
+                    <div class="tour-content">
+                        <h3>باقة تركيا الاقتصادية</h3>
+                        <p>6 أيام بين التاريخ والطبيعة</p>
+                        <div class="tour-price">$650 / للشخص</div>
+                        <ul class="tour-features">
+                            <li>تذاكر طيران ذهاب وعودة</li>
+                            <li>فندق 3 نجوم 5 ليالي</li>
+                            <li>جولات سياحية في اسطنبول</li>
+                            <li>الإفطار مشمول</li>
+                            <li>دليل سياحي ناطق بالعربية</li>
+                        </ul>
+                        <a href="contact.html" class="btn-tour">احجز الآن</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- جدول المقارنة -->
+    <section class="comparison-table">
+        <div class="container">
+            <h2 class="section-title">مقارنة بين الباقات</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الميزة</th>
+                            <th>الباقة الاقتصادية</th>
+                            <th>الباقة الأساسية</th>
+                            <th>الباقة الفاخرة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>مدة الرحلة</td>
+                            <td>5 أيام</td>
+                            <td>5 أيام</td>
+                            <td>7 أيام</td>
+                        </tr>
+                        <tr>
+                            <td>نوع الإقامة</td>
+                            <td>فندق 3 نجوم</td>
+                            <td>فندق 4 نجوم</td>
+                            <td>منتجع 5 نجوم</td>
+                        </tr>
+                        <tr>
+                            <td>الوجبات</td>
+                            <td>الإفطار فقط</td>
+                            <td>الإفطار فقط</td>
+                            <td>جميع الوجبات</td>
+                        </tr>
+                        <tr>
+                            <td>النقل</td>
+                            <td>من وإلى المطار</td>
+                            <td>من وإلى المطار</td>
+                            <td>طائرة مائية + نقل فاخر</td>
+                        </tr>
+                        <tr>
+                            <td>الأنشطة</td>
+                            <td>جولات أساسية</td>
+                            <td>جولات متوسطة</td>
+                            <td>جميع الأنشطة والجولات</td>
+                        </tr>
+                        <tr>
+                            <td>السعر</td>
+                            <td>$650</td>
+                            <td>$899</td>
+                            <td>$1,200</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="popular-destinations">
+        <div class="container">
+            <div class="more-destinations" style="text-align: center;">
+                <h2 style="margin-bottom: 1rem;">لا تجد الباقة المناسبة؟</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem;">يمكننا تصميم باقة خاصة تناسب متطلباتك وميزانيتك</p>
+                <a href="contact.html" class="btn-primary">اطلب باقة مخصصة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌴 سفاري</h3>
+                    <p>منصة السياحة الفاخرة التي تقدم أفضل تجارب السفر حول العالم</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="destinations.html">الوجهات</a></li>
+                        <li><a href="tours.html">الباقات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

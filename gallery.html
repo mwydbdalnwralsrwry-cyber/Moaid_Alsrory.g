@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعرض - سفاري</title>
+    <link rel="stylesheet" href="stylee.css">
+    <style>
+        .gallery-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1544551763-46a013bb70d5');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            padding: 80px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid #2c5530;
+            background: white;
+            color: #2c5530;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: #2c5530;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌴 سفاري</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="destinations.html" class="nav-link">الوجهات</a></li>
+                <li><a href="tours.html" class="nav-link">الباقات</a></li>
+                <li><a href="gallery.html" class="nav-link">المعرض</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="gallery-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">معرض الصور</h1>
+            <p class="hero-description">استمتع بمشاهدة أجمل اللحظات والذكريات من رحلاتنا</p>
+        </div>
+    </section>
+
+    <!-- أزرار التصنيف -->
+    <section class="popular-destinations">
+        <div class="container">
+            <div class="gallery-categories">
+                <button class="category-btn active" data-category="all">جميع الصور</button>
+                <button class="category-btn" data-category="beach">الشواطئ</button>
+                <button class="category-btn" data-category="mountain">الجبال</button>
+                <button class="category-btn" data-category="city">المدن</button>
+                <button class="category-btn" data-category="desert">الصحاري</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- صورة 1 -->
+                <div class="gallery-item" data-category="beach">
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8" alt="شاطئ المالديف">
+                    <div class="gallery-overlay">
+                        <h3>شواطئ المالديف</h3>
+                        <p>مياه زرقاء صافية ورمال بيضاء</p>
+                    </div>
+                </div>
+
+                <!-- صورة 2 -->
+                <div class="gallery-item" data-category="mountain">
+                    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048" alt="جبال سويسرا">
+                    <div class="gallery-overlay">
+                        <h3>جبال الألب</h3>
+                        <p>مناظر خلابة في سويسرا</p>
+                    </div>
+                </div>
+
+                <!-- صورة 3 -->
+                <div class="gallery-item" data-category="city">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="دبي">
+                    <div class="gallery-overlay">
+                        <h3>أبراج دبي</h3>
+                        <p>عمارة حديثة وتقنية متطورة</p>
+                    </div>
+                </div>
+
+                <!-- صورة 4 -->
+                <div class="gallery-item" data-category="city">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52" alt="باريس">
+                    <div class="gallery-overlay">
+                        <h3>برج إيفل</h3>
+                        <p>رمز الرومانسية في باريس</p>
+                    </div>
+                </div>
+
+                <!-- صورة 5 -->
+                <div class="gallery-item" data-category="beach">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4" alt="تايلاند">
+                    <div class="gallery-overlay">
+                        <h3>شواطئ تايلاند</h3>
+                        <p>طبيعة استوائية خلابة</p>
+                    </div>
+                </div>
+
+                <!-- صورة 6 -->
+                <div class="gallery-item" data-category="desert">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5" alt="صحراء">
+                    <div class="gallery-overlay">
+                        <h3>الصحراء الذهبية</h3>
+                        <p>رحلات السفاري الصحراوية</p>
+                    </div>
+                </div>
+
+                <!-- صورة 7 -->
+                <div class="gallery-item" data-category="mountain">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800" alt="جبال">
+                    <div class="gallery-overlay">
+                        <h3>التزلج على الجليد</h3>
+                        <p>مغامرات شتوية ممتعة</p>
+                    </div>
+                </div>
+
+                <!-- صورة 8 -->
+                <div class="gallery-item" data-category="city">
+                    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3" alt="اسطنبول">
+                    <div class="gallery-overlay">
+                        <h3>مساجد اسطنبول</h3>
+                        <p>تاريخ عريق وحضارة إسلامية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="popular-destinations">
+        <div class="container">
+            <div class="more-destinations" style="text-align: center;">
+                <h2 style="margin-bottom: 1rem;">جاهز لرحلتك القادمة؟</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem;">احجز رحلتك الآن واصنع ذكرياتك الخاصة</p>
+                <a href="contact.html" class="btn-primary">احجز رحلتك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌴 سفاري</h3>
+                    <p>منصة السياحة الفاخرة التي تقدم أفضل تجارب السفر حول العالم</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="destinations.html">الوجهات</a></li>
+                        <li><a href="tours.html">الباقات</a></li>
+                        <li><a href="gallery.html">المعرض</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود JavaScript للتصفية
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشط من جميع الأزرار
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشط للزر المضغوط
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // تصفية الصور
+                    galleryItems.forEach(item => {
+                        if (category === 'all') {
+                            item.style.display = 'block';
+                        } else {
+                            if (item.getAttribute('data-category') === category) {
+                                item.style.display = 'block';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

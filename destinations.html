@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوجهات - سفاري</title>
+    <link rel="stylesheet" href="stylee.css">
+    <style>
+        /* إضافات خاصة بصفحة الوجهات */
+        .destinations-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #2c5530;
+            background: white;
+            color: #2c5530;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #2c5530;
+            color: white;
+        }
+        
+        .more-destinations {
+            text-align: center;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌴 سفاري</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="destinations.html" class="nav-link">الوجهات</a></li>
+                <li><a href="tours.html" class="nav-link">الباقات</a></li>
+                <li><a href="gallery.html" class="nav-link">المعرض</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="destinations-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">وجهاتنا السياحية</h1>
+            <p class="hero-description">اكتشف أجمل الوجهات حول العالم مع أفضل العروض</p>
+        </div>
+    </section>
+
+    <!-- أزرار التصفية -->
+    <section class="popular-destinations">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">جميع الوجهات</button>
+                <button class="filter-btn" data-filter="asia">آسيا</button>
+                <button class="filter-btn" data-filter="europe">أوروبا</button>
+                <button class="filter-btn" data-filter="middle-east">الشرق الأوسط</button>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- وجهة 1 -->
+                <div class="destination-card" data-category="middle-east">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="دبي">
+                    <div class="card-content">
+                        <h3>دبي</h3>
+                        <p>مدينة الأبراج الشاهعة والتسوق الفاخر</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 5 أيام</span>
+                            <span class="price">$899</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وجهة 2 -->
+                <div class="destination-card" data-category="asia">
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8" alt="جزر المالديف">
+                    <div class="card-content">
+                        <h3>جزر المالديف</h3>
+                        <p>جنة الاستجمام والمنتجعات المائية</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 7 أيام</span>
+                            <span class="price">$1200</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وجهة 3 -->
+                <div class="destination-card" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52" alt="باريس">
+                    <div class="card-content">
+                        <h3>باريس</h3>
+                        <p>عاصمة النور والجمال والرومانسية</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 4 أيام</span>
+                            <span class="price">$750</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وجهة 4 -->
+                <div class="destination-card" data-category="asia">
+                    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3" alt="تركيا">
+                    <div class="card-content">
+                        <h3>تركيا</h3>
+                        <p>جسر بين الشرق والغرب بثقافة غنية</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 6 أيام</span>
+                            <span class="price">$650</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وجهة 5 -->
+                <div class="destination-card" data-category="asia">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4" alt="تايلاند">
+                    <div class="card-content">
+                        <h3>تايلاند</h3>
+                        <p>أرض الابتسامات والشواطئ الذهبية</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 8 أيام</span>
+                            <span class="price">$550</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- وجهة 6 -->
+                <div class="destination-card" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048" alt="سويسرا">
+                    <div class="card-content">
+                        <h3>سويسرا</h3>
+                        <p>جبال الألب الخلابة والبحيرات الزرقاء</p>
+                        <div class="destination-info">
+                            <span class="duration">⏱️ 5 أيام</span>
+                            <span class="price">$1100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="more-destinations">
+                <a href="contact.html" class="btn-primary">احجز رحلتك الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌴 سفاري</h3>
+                    <p>منصة السياحة الفاخرة التي تقدم أفضل تجارب السفر حول العالم</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="destinations.html">الوجهات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود JavaScript للتصفية
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const destinationCards = document.querySelectorAll('.destination-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشط للزر المضغوط
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // تصفية البطاقات
+                    destinationCards.forEach(card => {
+                        if (filterValue === 'all') {
+                            card.style.display = 'block';
+                        } else {
+                            if (card.getAttribute('data-category') === filterValue) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
